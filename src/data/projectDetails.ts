@@ -124,6 +124,7 @@ export type ProjectBlock =
       /** Tỷ lệ khung cố định cho bố cục "feature" (ảnh lớn bên trái, hai ảnh nhỏ bên phải). */
       frame?: string;
     }
+  | { type: "videos"; items: { src: string; fullSrc: string; alt: string; poster?: string }[] }
   | { type: "gallery"; kicker?: string; heading?: string; items: ProjectImage[]; caption?: string }
   | { type: "tiles"; items: { value: string; label: string }[]; note?: string }
   | { type: "flow"; heading?: string; steps: { title: string; text: string }[]; columns?: number; note?: string }
@@ -815,11 +816,20 @@ const sandbox: ProjectDetail = {
       ],
       right: [
         {
-          type: "images",
-          layout: "pair",
-          images: [
-            img("sandbox-ai-erp", "erp-ad-frame.jpg", "Khung hình video quảng cáo ERP", "3/4"),
-            img("sandbox-ai-erp", "ai-video-frame.jpg", "Khung hình video sản xuất bằng AI", "3/4"),
+          type: "videos",
+          items: [
+            {
+              src: "/projects/sandbox-ai-erp/scenario-erp.mp4",
+              fullSrc: "/projects/sandbox-ai-erp/scenario-erp-full.mp4",
+              alt: "Video quảng cáo ERP",
+              poster: "/projects/sandbox-ai-erp/scenario-erp-poster.jpg",
+            },
+            {
+              src: "/projects/sandbox-ai-erp/scenario-cosmetics.mp4",
+              fullSrc: "/projects/sandbox-ai-erp/scenario-cosmetics-full.mp4",
+              alt: "Video quảng cáo mỹ phẩm",
+              poster: "/projects/sandbox-ai-erp/scenario-cosmetics-poster.jpg",
+            },
           ],
         },
       ],
@@ -867,6 +877,32 @@ const sandbox: ProjectDetail = {
           },
         },
       ],
+    },
+    {
+      type: "images",
+      layout: "single",
+      images: [
+        img(
+          "sandbox-ai-erp",
+          "ads-manager-sandbox-1-2.png",
+          "Meta Ads Manager — dữ liệu nhóm quảng cáo Sandbox 1–2",
+          "1229/768",
+        ),
+      ],
+      caption: "Kết quả nhóm quảng cáo Sandbox 1–2 trên Meta Ads Manager (03/06/2026).",
+    },
+    {
+      type: "images",
+      layout: "single",
+      images: [
+        img(
+          "sandbox-ai-erp",
+          "ads-manager-2v-media.png",
+          "Meta Ads Manager — dữ liệu chiến dịch 2V Media",
+          "1229/768",
+        ),
+      ],
+      caption: "Kết quả các nhóm quảng cáo thuộc chiến dịch 2V Media trên Meta Ads Manager (03/06/2026).",
     },
 
     {

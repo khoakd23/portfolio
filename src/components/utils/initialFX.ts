@@ -14,7 +14,7 @@ export function initialFX() {
     delay: 1,
   });
 
-  const selectors = [".landing-info h3", ".landing-intro h1"];
+  const selectors = [".landing-info h3", ".landing-intro .landing-greeting", ".landing-intro h1"];
   const elements = selectors.flatMap(selector => Array.from(document.querySelectorAll(selector)));
   const landingText = new TextSplitter(elements, {
     type: "chars,lines",

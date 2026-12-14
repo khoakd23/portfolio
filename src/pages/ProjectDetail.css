@@ -3,6 +3,7 @@
   inset: 0;
   z-index: 20;
   overflow-y: auto;
+  overflow-x: hidden;
   background: var(--backgroundColor);
   color: #eae5ec;
   scrollbar-width: thin;
@@ -12,6 +13,21 @@
   width: min(1120px, calc(100% - 64px));
   margin: 0 auto;
   padding: 38px 0 80px;
+  box-sizing: border-box;
+}
+
+.project-detail-content *,
+.project-detail-content *::before,
+.project-detail-content *::after {
+  box-sizing: border-box;
+}
+
+.project-detail-story,
+.pd-block,
+.pd-stack,
+.pd-stack > *,
+.pd-split > * {
+  min-width: 0;
 }
 
 .project-detail-back {
@@ -636,6 +652,7 @@
 .pd-photo {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   object-fit: cover;
   border-radius: 6px;
@@ -674,6 +691,119 @@
 .pd-images > figcaption {
   grid-column: 1 / -1;
   margin-top: 2px;
+}
+
+/* Muted looping previews open their corresponding clip in a focused player. */
+.pd-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: 12px;
+  justify-content: center;
+}
+
+.pd-video-card {
+  min-width: 0;
+  margin: 0;
+}
+
+.pd-video-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: #08070a;
+  cursor: pointer;
+}
+
+.pd-video-preview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.pd-video-preview:hover video {
+  transform: scale(1.035);
+}
+
+.pd-video-play-icon {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding-left: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background: rgba(11, 8, 12, 0.72);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pd-video-card figcaption {
+  margin-top: 8px;
+  color: var(--pd-mute);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pd-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.pd-video-dialog {
+  position: relative;
+  width: min(920px, 100%);
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: #0b080c;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  cursor: auto;
+}
+
+.pd-video-dialog > video {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 68px);
+  border-radius: 7px;
+  background: #000;
+  object-fit: contain;
+}
+
+.pd-video-close {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  z-index: 1;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: #211d25;
+  color: #fff;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 /* Gallery */
@@ -1686,6 +1816,11 @@
     grid-template-columns: 1fr;
   }
 
+  .pd-split > *,
+  .pd-delta-layout > * {
+    min-width: 0;
+  }
+
   .pd-scqa {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1709,6 +1844,177 @@
 }
 
 @media only screen and (max-width: 600px) {
+  .project-detail-content {
+    width: calc(100% - 32px);
+    padding: 22px 0 40px;
+  }
+
+  .project-detail-header {
+    margin-bottom: 28px;
+  }
+
+  .project-detail-header h1 {
+    font-size: clamp(34px, 10vw, 42px);
+    overflow-wrap: anywhere;
+  }
+
+  .project-detail-header > p,
+  .pd-header-kicker {
+    font-size: 11px !important;
+    letter-spacing: 0.06em !important;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .project-detail-header h2,
+  .pd-chapter h2,
+  .pd-text h3,
+  .pd-table-block h3,
+  .pd-block-heading,
+  .pd-gallery h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .project-detail-hero {
+    max-height: 48svh;
+    margin-bottom: 30px;
+  }
+
+  .project-detail-hero img {
+    max-height: 48svh;
+  }
+
+  .project-detail-story {
+    width: 100%;
+  }
+
+  .pd-block {
+    margin-top: 32px;
+  }
+
+  .pd-block--chapter {
+    margin-top: 56px;
+  }
+
+  .pd-split {
+    gap: 20px;
+  }
+
+  .pd-stack {
+    gap: 22px;
+  }
+
+  .pd-images,
+  .pd-images > *,
+  .pd-videos,
+  .pd-card-media,
+  .pd-gallery {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pd-images--trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pd-images--trio > .pd-photo:last-of-type:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+
+  .pd-feature-frame {
+    gap: 6px;
+  }
+
+  .pd-videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pd-video-preview {
+    max-width: 220px;
+    justify-self: center;
+  }
+
+  .pd-table-block,
+  .pd-table-scroll {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pd-table {
+    min-width: 520px;
+  }
+
+  .pd-fig {
+    min-width: 0;
+    padding: 16px 14px;
+  }
+
+  .pd-segment {
+    min-width: 0;
+    padding-inline: 4px;
+    font-size: 10px;
+    overflow: hidden;
+  }
+
+  .pd-segment > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pd-range-plot {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .pd-range-bar {
+    padding-left: 2px;
+    font-size: 9px;
+  }
+
+  .pd-range-bar.is-narrow span {
+    position: static;
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+    font-size: 8px;
+  }
+
+  .pd-range-ref span {
+    max-width: 46vw;
+    overflow-wrap: anywhere;
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  .pd-bar-track {
+    margin-right: 48px;
+  }
+
+  .pd-bar-value {
+    left: min(calc(var(--w) + 8px), calc(100% - 48px));
+    font-size: 10px;
+  }
+
+  .pd-calendar-labels {
+    height: 42px;
+  }
+
+  .pd-calendar-labels span {
+    width: auto !important;
+    max-width: 44%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+
+  .pd-calendar-ticks span:last-child {
+    transform: translateX(-100%);
+  }
+
   .pd-role {
     grid-template-columns: 1fr;
   }
@@ -1719,6 +2025,19 @@
   .pd-steps,
   .pd-delta-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pd-video-modal {
+    padding: 16px;
+  }
+
+  .pd-video-dialog {
+    padding: 7px;
+  }
+
+  .pd-video-close {
+    top: -12px;
+    right: -8px;
   }
 
   .pd-scqa > div {

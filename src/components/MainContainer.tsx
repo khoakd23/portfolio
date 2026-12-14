@@ -10,6 +10,7 @@ import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import TechStackNew from "./TechStackNew";
 import CreativeProduct from "./CreativeProduct";
+import CertificatesAndResearch from "./CertificatesAndResearch";
 import setSplitText from "./utils/splitText";
 import { useLocation } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -101,6 +102,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
         <Work />
         <CreativeProduct />
         <TechStackNew />
+        <CertificatesAndResearch />
         <Contact />
       </div>
     </div>

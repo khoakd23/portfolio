@@ -67,18 +67,27 @@ const Scene = () => {
         camera,
         controller.signal,
       );
+      const resizeRenderer = () => {
+        const bounds = canvasDiv.current?.getBoundingClientRect();
+        if (!bounds || bounds.width === 0 || bounds.height === 0) return;
+        renderer.setSize(bounds.width, bounds.height);
+        camera.aspect = bounds.width / bounds.height;
+        camera.updateProjectionMatrix();
+      };
       const onResize = () => {
-        if (loadedCharacter) {
-          cleanupCharacterTimelines.forEach((cleanup) => cleanup());
-          cleanupCharacterTimelines = [];
-          cleanupResizeTimelines?.();
-          cleanupResizeTimelines = handleResize(
-            renderer,
-            camera,
-            canvasDiv,
-            loadedCharacter,
-          );
+        if (!loadedCharacter) {
+          resizeRenderer();
+          return;
         }
+        cleanupCharacterTimelines.forEach((cleanup) => cleanup());
+        cleanupCharacterTimelines = [];
+        cleanupResizeTimelines?.();
+        cleanupResizeTimelines = handleResize(
+          renderer,
+          camera,
+          canvasDiv,
+          loadedCharacter,
+        );
       };
       window.addEventListener("resize", onResize);
 
@@ -92,6 +101,7 @@ const Scene = () => {
           mixer = animations.mixer;
           loadedCharacter = gltf.scene;
           scene.add(loadedCharacter);
+          resizeRenderer();
           headBone = loadedCharacter.getObjectByName("spine006") || null;
           screenLight = loadedCharacter.getObjectByName("screenlight") || null;
           cleanupCharacterTimelines = [

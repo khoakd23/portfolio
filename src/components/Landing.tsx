@@ -4,7 +4,7 @@ import { config } from "../config";
 import { useLanguage } from "../i18n";
 
 const Landing = ({ children }: PropsWithChildren) => {
-  const { language } = useLanguage();
+  const { language, translate } = useLanguage();
   const fullName = language === "en" ? "Kieu Dang Khoa" : config.developer.fullName;
   const nameParts = fullName.split(" ");
   const firstName = nameParts[0] || config.developer.name;
@@ -15,6 +15,7 @@ const Landing = ({ children }: PropsWithChildren) => {
       <div className="landing-section" id="landingDiv">
         <div className="landing-container">
           <div className="landing-intro">
+            <p className="landing-greeting">{translate("Xin chào, tôi là")}</p>
             <h1 key={language}>
               {firstName.toUpperCase()}
               {' '}
@@ -28,10 +29,10 @@ const Landing = ({ children }: PropsWithChildren) => {
               <div className="landing-h2-info">FULL-STACK</div>
             </h2>
           </div>
-          {/* Mobile photo - shows only on mobile when 3D character is hidden */}
+          {/* Use the portrait where the 3D character is not rendered. */}
           <div className="mobile-photo">
             <img
-              src="/images/mypicnbg.webp"
+              src="/images/kdk-mobile-portrait.png"
               alt={fullName}
               loading="eager"
               decoding="async"

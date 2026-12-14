@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { config } from "../config";
 import { projectDetails, type ProjectBlock, type ProjectImage, type TableCell } from "../data/projectDetails";
@@ -84,6 +84,93 @@ const Gallery = ({ block, t }: { block: Extract<ProjectBlock, { type: "gallery" 
       </div>
       <Note text={block.caption} t={t} scope={false} />
     </div>
+  );
+};
+
+const Videos = ({ block, t }: { block: Extract<ProjectBlock, { type: "videos" }>; t: Translate }) => {
+  const [activeVideo, setActiveVideo] = useState<(typeof block.items)[number] | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+
+    const page = document.querySelector<HTMLElement>(".project-detail-page");
+    const previousOverflow = page?.style.overflowY;
+    if (page) page.style.overflowY = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveVideo(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      if (page) page.style.overflowY = previousOverflow ?? "";
+      triggerRef.current?.focus();
+    };
+  }, [activeVideo]);
+
+  return (
+    <>
+      <div className="pd-videos">
+        {block.items.map((video) => (
+          <figure className="pd-video-card" key={video.src}>
+            <button
+              type="button"
+              className="pd-video-preview"
+              aria-label={`${t("Phát video")} ${t(video.alt)}`}
+              onClick={(event) => {
+                triggerRef.current = event.currentTarget;
+                setActiveVideo(video);
+              }}
+              data-cursor="disable"
+            >
+              <video
+                src={video.src}
+                poster={video.poster}
+                muted
+                loop
+                autoPlay
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                tabIndex={-1}
+              />
+              <span className="pd-video-play-icon" aria-hidden="true">▶</span>
+            </button>
+            <figcaption>{t(video.alt)}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {activeVideo && (
+        <div
+          className="pd-video-modal"
+          onClick={() => setActiveVideo(null)}
+          role="presentation"
+        >
+          <div
+            className="pd-video-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t(activeVideo.alt)}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="pd-video-close"
+              aria-label={t("Đóng video")}
+              onClick={() => setActiveVideo(null)}
+            >
+              ×
+            </button>
+            <video src={activeVideo.fullSrc} controls autoPlay playsInline />
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 
@@ -204,6 +291,8 @@ const Block = ({ block, t }: { block: ProjectBlock; t: Translate }) => {
       );
     case "gallery":
       return <Gallery block={block} t={t} />;
+    case "videos":
+      return <Videos block={block} t={t} />;
     case "tiles":
       return (
         <div>
