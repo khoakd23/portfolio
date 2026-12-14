@@ -1,0 +1,244 @@
+.techstack-new {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 80px 0;
+}
+
+/* Video Background */
+.techstack-video-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.techstack-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark Overlay */
+.techstack-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+/* Top gradient fade - blends with Work section above */
+.techstack-video-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to bottom, #0b080c 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Bottom gradient fade - blends with Contact section below */
+.techstack-video-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to top, #0b080c 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Content */
+.techstack-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.techstack-content h2 {
+  font-size: 70px;
+  text-align: center;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+  background: linear-gradient(180deg, #ffffff 0%, #c2a4ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Pyramid Container */
+.techstack-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Each Row */
+.techstack-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+/* Tech Item */
+.techstack-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 1 84px;
+  min-width: 0;
+  min-height: 92px;
+  padding: 12px 5px 8px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.techstack-item:hover {
+  transform: translateY(-6px) scale(1.08);
+  background: rgba(194, 164, 255, 0.1);
+  border-color: var(--accentColor);
+  box-shadow: 0 8px 30px rgba(194, 164, 255, 0.25);
+}
+
+.techstack-item svg {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.techstack-item:hover svg {
+  color: #fff;
+  transform: scale(1.12);
+}
+
+.techstack-item span {
+  width: 100%;
+  font-size: 10px;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 7px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.techstack-item:hover span {
+  color: #fff;
+}
+
+/* Responsive */
+@media screen and (max-width: 1200px) {
+  .techstack-content {
+    max-width: 900px;
+  }
+  
+  .techstack-item {
+    flex-basis: clamp(42px, 7vw, 72px);
+    min-height: 84px;
+    padding: 10px 4px 7px;
+  }
+  
+  .techstack-item svg {
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+  }
+  
+  .techstack-item span {
+    font-size: 9px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .techstack-content h2 {
+    font-size: 50px;
+    margin-bottom: 35px;
+  }
+  
+  .techstack-pyramid {
+    gap: 8px;
+  }
+  
+  .techstack-row {
+    gap: 6px;
+  }
+  
+  .techstack-item {
+    flex-basis: clamp(36px, 7.5vw, 66px);
+    min-height: 78px;
+    padding: 8px 3px 6px;
+  }
+  
+  .techstack-item svg {
+    flex-basis: 22px;
+    width: 22px;
+    height: 22px;
+  }
+  
+  .techstack-item span {
+    font-size: 8px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .techstack-content h2 {
+    font-size: 36px;
+  }
+  
+  .techstack-pyramid {
+    gap: 6px;
+  }
+  
+  .techstack-row {
+    gap: 2px;
+  }
+  
+  .techstack-item {
+    flex-basis: min(30px, calc((100vw - 50px) / 11));
+    min-height: 76px;
+    padding: 6px 1px 4px;
+    border-radius: 8px;
+  }
+  
+  .techstack-item svg {
+    flex-basis: 18px;
+    width: 18px;
+    height: 18px;
+  }
+  
+  .techstack-item span {
+    font-size: clamp(5px, 1.65vw, 7px);
+    line-height: 1.05;
+    margin-top: 5px;
+  }
+}
