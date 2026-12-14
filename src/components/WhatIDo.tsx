@@ -101,12 +101,6 @@ const WhatIDo = () => {
               <p>
                 {translate(config.skills.develop.details)}
               </p>
-              <h5>{translate("Giá trị")}</h5>
-              <div className="what-content-flex">
-                {config.skills.develop.tools.map((tool, index) => (
-                  <div key={index} className="what-tags">{translate(tool)}</div>
-                ))}
-              </div>
               <div className="what-arrow"></div>
             </div>
           </div>
@@ -134,12 +128,6 @@ const WhatIDo = () => {
               <p>
                 {translate(config.skills.design.details)}
               </p>
-              <h5>{translate("Giá trị")}</h5>
-              <div className="what-content-flex">
-                {config.skills.design.tools.map((tool, index) => (
-                  <div key={index} className="what-tags">{translate(tool)}</div>
-                ))}
-              </div>
               <div className="what-arrow"></div>
             </div>
           </div>

@@ -1,4 +1,3 @@
-import { FaPlus } from "react-icons/fa6";
 import { useLanguage } from "../i18n";
 import "./styles/CertificatesAndResearch.css";
 
@@ -6,11 +5,23 @@ const galleryItems = [
   {
     image: "/images/certificate-hsb.jpg",
     alt: "Chứng nhận đóng góp tích cực cho hoạt động truyền thông của Hanoi School of Business and Management",
-    placeholder: "",
+    caption: "Chứng nhận đóng góp truyền thông · HSB",
   },
-  { image: "", alt: "", placeholder: "Ảnh chứng chỉ / đề tài nghiên cứu 2" },
-  { image: "", alt: "", placeholder: "Ảnh chứng chỉ / đề tài nghiên cứu 3" },
-  { image: "", alt: "", placeholder: "Ảnh chứng chỉ / đề tài nghiên cứu 4" },
+  {
+    image: "/images/certificates/research-article-confirmation.jpg",
+    alt: "Giấy xác nhận bài báo nghiên cứu về ảnh hưởng của video ngắn trên TikTok đến sự chú ý của sinh viên",
+    caption: "Giấy xác nhận bài báo nghiên cứu · Học viện Công nghệ Bưu chính Viễn thông",
+  },
+  {
+    image: "/images/certificates/microsoft-word-specialist.jpg",
+    alt: "Chứng chỉ Microsoft Office Specialist Word 2019 Associate",
+    caption: "Microsoft Office Specialist · Word 2019 Associate",
+  },
+  {
+    image: "/images/certificates/microsoft-powerpoint-specialist.jpg",
+    alt: "Chứng chỉ Microsoft Office Specialist PowerPoint 2019 Associate",
+    caption: "Microsoft Office Specialist · PowerPoint 2019 Associate",
+  },
 ];
 
 const CertificatesAndResearch = () => {
@@ -18,21 +29,12 @@ const CertificatesAndResearch = () => {
 
   return (
     <section className="certificates-section section-container" id="certificates">
-      <h2>{translate("Chứng chỉ và đề tài nghiên cứu")}</h2>
+      <h2>{translate("Chứng chỉ và Đề tài nghiên cứu")}</h2>
       <div className="certificates-grid">
-        {galleryItems.map((item, index) => (
-          <figure className="certificate-card" key={item.image || item.placeholder}>
-            {item.image ? (
-              <img src={item.image} alt={item.alt} />
-            ) : (
-              <div className="certificate-placeholder">
-                <FaPlus aria-hidden="true" />
-                <span>{translate(item.placeholder)}</span>
-              </div>
-            )}
-            {index === 0 && (
-              <figcaption>{translate("Chứng nhận đóng góp truyền thông · HSB")}</figcaption>
-            )}
+        {galleryItems.map((item) => (
+          <figure className="certificate-card" key={item.image}>
+            <img src={item.image} alt={translate(item.alt)} />
+            <figcaption>{translate(item.caption)}</figcaption>
           </figure>
         ))}
       </div>

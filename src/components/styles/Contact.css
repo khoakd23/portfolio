@@ -1,13 +1,13 @@
 .contact-section {
   margin: auto;
-  padding: 48px 0 64px;
+  padding: 28px 0 64px;
   margin-top: 0;
   position: relative;
   z-index: 1;
   background-color: var(--backgroundColor);
 }
 .contact-section h3 {
-  font-size: clamp(30px, 4vw, 48px);
+  font-size: clamp(16px, 3.6vw, 44px);
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.15;
@@ -48,7 +48,7 @@
 }
 .contact-box h2 {
   font-weight: 400;
-  font-size: clamp(17px, 1.5vw, 20px);
+  font-size: clamp(16px, 1.35vw, 18px);
   margin: 0;
   line-height: 1.55;
 }

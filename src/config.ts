@@ -19,7 +19,7 @@ export const config = {
     },
     about: {
         title: "Về bản thân",
-        description: "Tôi bắt đầu từ việc đồng sáng lập một phòng Marketing thuê ngoài, nơi tôi học cách cân bằng giữa chiến lược, nguồn lực và kết quả kinh doanh.\nQua các dự án hàng tiêu dùng, giáo dục, công nghệ và sự kiện, tôi phát triển khả năng chuyển hóa nghiên cứu khách hàng thành định vị, trải nghiệm thương hiệu và chiến lược tăng trưởng có thể đo lường.\nTôi đặc biệt quan tâm đến việc ứng dụng AI để cải tiến phương pháp làm việc, thay vì chỉ tăng tốc sản xuất nội dung.\nĐịnh hướng của tôi là chuyên sâu Brand Marketing trong môi trường doanh nghiệp lớn, từ đó phát triển thành Strategic Growth Marketer kết hợp giá trị thương hiệu với hiệu quả thương mại."
+        description: "Tôi là Kiều Đăng Khoa, có 3 năm kinh nghiệm Marketing B2C, trong đó 2 năm đồng thời phụ trách các dự án B2B. Tôi có kinh nghiệm chuyên sâu trong ba lĩnh vực chính gồm Giáo dục và Công nghệ giáo dục (EdTech), Công nghệ và Giải pháp phần mềm doanh nghiệp (B2B SaaS/ERP), F&B với trọng tâm là trà Việt cao cấp và phát triển thương hiệu chuỗi nhà hàng, đồ uống.\n\nChuyên môn của tôi tập trung vào Branding và Growth Marketing, với thế mạnh trong nghiên cứu thị trường, hoạch định chiến lược thương hiệu, truyền thông tích hợp và tối ưu hiệu quả thương mại. Trải nghiệm đồng sáng lập và điều hành agency từ sớm đã hình thành trong tôi khả năng quản trị tổng thể và sự linh hoạt trong việc giải quyết các bài toán kinh doanh đa ngành."
     },
     experiences: [
         {
@@ -173,16 +173,14 @@ export const config = {
     },
     skills: {
         develop: {
-            title: "Brand & Consumer Insight",
-            description: "Nghiên cứu động cơ mua, xây dựng định vị và trải nghiệm.",
-            details: "Commercial Growth — Liên kết ngân sách, chất lượng khách hàng và doanh thu.",
-            tools: ["Brand & Consumer Insight", "Commercial Growth"]
+            title: "01. Intellectual Curiosity",
+            description: "Tư duy khám phá và năng lực hoạch định chiến lược",
+            details: "Tôi luôn tò mò về những động cơ đằng sau hành vi khách hàng và sự vận động của thị trường. Thông qua nghiên cứu, phân tích dữ liệu và tư duy phản biện, tôi tìm kiếm những insight có giá trị để xác định lợi thế cạnh tranh, xây dựng định vị thương hiệu và khai thác cơ hội tăng trưởng."
         },
         design: {
-            title: "Leadership & Execution",
-            description: "Xây dựng đội ngũ, phân quyền, triển khai dự án.",
-            details: "AI & Innovation — Thiết kế hệ thống tự động hóa có thể nhân bản.",
-            tools: ["Leadership & Execution", "AI & Innovation"]
+            title: "02. Ownership Mindset",
+            description: "Tư duy làm chủ và năng lực quản trị thực thi",
+            details: "Tôi tiếp cận Marketing với góc nhìn của người chịu trách nhiệm về hiệu quả kinh doanh. Tôi có thế mạnh trong việc chuyển hóa chiến lược thành kế hoạch hành động, tổ chức đội ngũ, phân bổ ngân sách và ứng dụng công nghệ để tối ưu hiệu suất, đồng thời linh hoạt điều chỉnh giải pháp trước những biến động của thị trường."
         }
     }
 };

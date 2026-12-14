@@ -43,33 +43,8 @@
 .certificate-card figcaption {
   padding: 10px 14px;
   color: rgba(255, 255, 255, 0.72);
-  font-size: clamp(11px, 1.2vw, 14px);
+  font-size: clamp(10px, 1vw, 12px);
   line-height: 1.4;
-}
-
-.certificate-placeholder {
-  display: flex;
-  min-height: 0;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 16px;
-  border: 1px dashed rgba(194, 164, 255, 0.38);
-  color: rgba(255, 255, 255, 0.58);
-  text-align: center;
-}
-
-.certificate-placeholder svg {
-  width: 22px;
-  height: 22px;
-  color: var(--accentColor);
-}
-
-.certificate-placeholder span {
-  font-size: clamp(11px, 1.4vw, 15px);
-  line-height: 1.45;
 }
 
 @media (max-width: 600px) {
@@ -83,10 +58,7 @@
 
   .certificate-card figcaption {
     padding: 8px;
+    font-size: 10px;
   }
 
-  .certificate-placeholder {
-    gap: 8px;
-    padding: 10px;
-  }
 }

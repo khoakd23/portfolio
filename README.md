@@ -1,14 +1,4 @@
-# 🚀 3D Developer Portfolio Website (React + TypeScript + Three.js)
 
-[![3D portfolio preview (click to watch video)](./Screenshot_2026-04-08_22-10-00.png)](./video.mp4)
-
-A modern, high-performance **3D developer portfolio website** built with **React**, **TypeScript**, **Three.js**, **GSAP**, and **WebGL**.
-
-If you’re a developer looking for a **portfolio template** that feels premium, interactive, and memorable—this repo is for you.
-
-> Live preview: https://www.redoyanulhaque.me/
-
----
 
 ## ✨ Highlights
 
@@ -70,48 +60,8 @@ Typical things you’ll want to update:
 
 ---
 
-## ⭐ Support
-
-If you found this useful:
-
-- Please **star** the repository (it helps a lot)
-- Share it with a friend who needs a portfolio template
-- Sponsor via the **Sponsor** button on GitHub (if available in your region)
-
----
-
-## 🤝 Connect
-
-- LinkedIn: https://www.linkedin.com/in/red1-for-hek/
-
----
-
 ## 🏷️ Recommended GitHub Topics (add in repo settings)
 
 Add these topics to improve GitHub search visibility:
 
 `portfolio` `developer-portfolio` `portfolio-website` `portfolio-template` `3d-portfolio` `react` `typescript` `threejs` `webgl` `gsap` `frontend` `vite`
-
----
-
-## 🪪 License
-
-This project is open source and available under the **MIT License**. See [LICENSE](LICENSE).
-
----
-
-## ☁️ Deployment (Vercel or Cloudflare)
-
-The same repo deploys to either host with no code changes.
-
-| | Vercel | Cloudflare |
-|---|---|---|
-| Build command | `npm run build` | `npm run build` |
-| Output directory | `dist` | `dist` |
-| Deploy command | – | `npx wrangler deploy` (Workers, uses `wrangler.jsonc`) |
-| Chat API (`/api/chat`) | `api/chat.js` | `functions/api/chat.js` (via `worker/index.js` on Workers) |
-| Headers / caching | `vercel.json` | `public/_headers` |
-| SPA routing | `vercel.json` rewrites | `wrangler.jsonc` (`not_found_handling`) |
-| Env variable | `GROQ_API_KEY` | `GROQ_API_KEY` (add as a **Secret** under Settings → Variables and Secrets) |
-
-If you change the chat logic or the headers, update both files so the two hosts stay in sync.
