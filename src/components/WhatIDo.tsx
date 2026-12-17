@@ -30,13 +30,11 @@ const WhatIDo = () => {
   return (
     <div className="whatIDO">
       <div className="what-box">
-        <h2 key={language} className={language === "vi" ? "title" : "translated-title"}>
+        <h2 key={language} className={language === "vi" ? "title what-bring-title" : "translated-title what-bring-title"}>
           {language === "vi" ? (
             <>
-              T<span className="hat-h2">ÔI</span>
-              <div>
-                &nbsp;M<span className="do-h2">ANG LẠI</span>
-              </div>
+              <span className="what-title-line"><span className="hat-h2">TÔI</span></span>
+              <span className="what-title-line"><span className="do-h2">MANG LẠI</span></span>
             </>
           ) : (
             translate("TÔI MANG LẠI")

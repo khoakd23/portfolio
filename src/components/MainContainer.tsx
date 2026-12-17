@@ -88,8 +88,35 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     };
   }, [isDesktopView, isMobile]);
 
+  useEffect(() => {
+    const bg = document.querySelector<HTMLElement>(".site-bg-image");
+    const section = document.querySelector<HTMLElement>(".whatIDO");
+    if (!bg || !section) return;
+    const trigger = ScrollTrigger.create({
+      trigger: section,
+      start: "top 60%",
+      // No end point: once past "Tôi mang lại", every section below keeps the plain color.
+      onEnter: () => bg.classList.add("is-plain"),
+      onLeaveBack: () => bg.classList.remove("is-plain"),
+    });
+    if (trigger.progress > 0) bg.classList.add("is-plain");
+    return () => trigger.kill();
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () =>
+      document.body.classList.toggle("page-scrolled", window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.body.classList.remove("page-scrolled");
+    };
+  }, []);
+
   return (
     <div className="container-main">
+      <div className="site-bg-image" aria-hidden="true" />
       <Cursor />
       <Navbar />
       <SocialIcons />

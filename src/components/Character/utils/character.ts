@@ -72,6 +72,20 @@ const setCharacter = (
                   child.castShadow = false;
                   child.receiveShadow = false;
                   child.frustumCulled = true;
+                  if (child.name === "BODY.SHIRT") {
+                    const materials = Array.isArray(child.material)
+                      ? child.material
+                      : [child.material];
+                    materials.forEach((material) => {
+                      if (!(material instanceof THREE.MeshStandardMaterial)) return;
+                      material.color.set("#D83995");
+                      material.emissive.set("#D83995");
+                      material.emissiveIntensity = 0.14;
+                      material.roughness = 0.68;
+                      material.metalness = 0.05;
+                      material.needsUpdate = true;
+                    });
+                  }
                   if (
                     !Array.isArray(child.material) &&
                     child.material instanceof THREE.ShaderMaterial

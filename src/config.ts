@@ -37,7 +37,7 @@ export const config = {
         {
             position: "Event Executive",
             company: "Công ty Cổ phần Công nghệ Giải trí và Truyền thông An Thái",
-            period: "07–11/2025 (thời lượng cần xác nhận)",
+            period: "07–11/2025",
             location: "",
             description: "Phát triển concept và quản trị triển khai sự kiện.",
             responsibilities: [

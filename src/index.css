@@ -7,8 +7,8 @@
   font-style: normal;
   line-height: 1.5;
   scroll-behavior: smooth;
-  color-scheme: light dark;
-  color: #eae5ec;
+  color-scheme: light;
+  color: #FFFFFF;
   background-color: var(--backgroundColor);
 
   font-synthesis: none;
@@ -18,8 +18,8 @@
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
-  --accentColor: #c2a4ff;
-  --backgroundColor: #0b080c;
+  --accentColor: #D83995;
+  --backgroundColor: #000518;
   --vh: 100vh;
   --vh: 100svh;
 }
@@ -88,7 +88,8 @@ main {
 body {
   margin: 0;
   height: auto;
-  background-color: #000;
+  background-color: transparent;
+  color: #FFFFFF;
   flex-grow: 1;
   --cWidth: calc(100% - 30px);
   --cMaxWidth: 1920px;
@@ -104,6 +105,86 @@ body {
 }
 
 .container-main {
+  background: transparent;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* Tech stack keeps its original text weight */
+.container-main .techstack-new {
+  font-weight: 400;
+}
+
+/* Full-site image background */
+.site-bg-image {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background: #000518;
+}
+
+.site-bg-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/site-bg.jpg") center / cover no-repeat;
+  transition: opacity 0.8s ease;
+}
+
+/* From "Tôi mang lại" downward: hide the image, keep only the solid color */
+.site-bg-image.is-plain::before {
+  opacity: 0;
+}
+
+.container-main h1:not(.techstack-new *),
+.container-main h2:not(.techstack-new *),
+.container-main h3:not(.techstack-new *),
+.container-main h4:not(.techstack-new *),
+.container-main h5:not(.techstack-new *),
+.container-main h6:not(.techstack-new *),
+.container-main p:not(.techstack-new *),
+.container-main span:not(.techstack-new *),
+.container-main a:not(.techstack-new *),
+.container-main li:not(.techstack-new *),
+.container-main button:not(.techstack-new *),
+.container-main figcaption:not(.techstack-new *) {
+  color: #FFFFFF !important;
+}
+
+.container-main h1:not(.techstack-new *),
+.container-main h2:not(.techstack-new *),
+.container-main h3:not(.techstack-new *),
+.container-main h4:not(.techstack-new *),
+.container-main h5:not(.techstack-new *),
+.container-main h6:not(.techstack-new *) {
+  background: none !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+
+.container-main svg:not(.techstack-new *, .language-option *),
+.container-main svg :not(.techstack-new *, .language-option *, [fill="none"]) {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+.container-main .landing-greeting,
+.container-main .landing-info h3,
+.container-main .do-h2,
+.container-main .work-section h2 > span,
+.container-main .work-scroll-note,
+.container-main .certificate-card figcaption,
+.container-main .contact-detail,
+.container-main .contact-flex h4 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.container-main {
   width: 100%;
   margin: auto;
   position: relative;
@@ -114,6 +195,53 @@ body {
   height: var(--vh);
   margin: auto;
   position: relative;
+}
+
+.loading-screen {
+  background-color: #000518 !important;
+  color: #FFFFFF !important;
+}
+
+.loading-screen,
+.loading-screen * {
+  color: #FFFFFF !important;
+}
+
+.container-main .work-section,
+.container-main .career-section,
+.container-main .whatIDO,
+.container-main .about-section,
+.container-main .certificates-section,
+.container-main .contact-section,
+.container-main .cta-section {
+  background: transparent;
+}
+
+/* Header fade and fixed glow circles: no blue tint over the site background */
+.nav-fade {
+  background-image: linear-gradient(0deg, transparent, rgba(0, 5, 24, 0.85) 70%) !important;
+}
+
+.landing-circle1,
+.landing-circle2 {
+  display: none !important;
+}
+
+/* Tech stack ("Công cụ chuyên môn") keeps its original design: video + dark overlay */
+.container-main .techstack-new {
+  --accentColor: #c2a4ff;
+  background: #0b080c;
+}
+
+.landing-container::after,
+.character-model::after,
+.character-model::before {
+  background: transparent !important;
+}
+
+.character-rim {
+  background-color: #D83995 !important;
+  box-shadow: inset 66px 35px 85px 0px rgba(10, 3, 2, 0.72) !important;
 }
 
 .split-line {
@@ -187,5 +315,46 @@ body {
 @media screen and (max-width: 900px) {
   .techstack h2 {
     font-size: 40px;
+  }
+}
+/* ---------- Mobile / tablet readability fixes ---------- */
+
+/* Card subtitles in "Tôi mang lại" were too faint to read */
+.what-content-in h5 {
+  opacity: 0.78;
+}
+
+@media only screen and (max-width: 1024px) {
+  /* Solid header bar (once the page is scrolled) so text never runs under the menu and flags */
+  .page-scrolled .header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: rgba(0, 5, 24, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: -1;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  /* Let the cards grow with their text instead of clipping it */
+  .what-box-in {
+    height: auto;
+    min-height: 450px;
+  }
+
+  .what-box:last-child {
+    height: auto;
+    min-height: 500px;
+  }
+
+  /* Keep text clear of the expand arrow in the card corner */
+  .what-content-in p {
+    padding-right: 34px;
   }
 }

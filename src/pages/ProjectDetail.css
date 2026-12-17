@@ -1,4 +1,6 @@
 .project-detail-page {
+  /* Project detail pages use red instead of the site's pink accent */
+  --accentColor: #E20A21;
   position: fixed;
   inset: 0;
   z-index: 20;
@@ -32,7 +34,7 @@
 
 .project-detail-back {
   display: inline-block;
-  color: var(--accentColor);
+  color: #FFFFFF;
   font-size: 15px;
   margin-bottom: 42px;
 }
@@ -43,7 +45,7 @@
 }
 
 .project-detail-header > p {
-  color: var(--accentColor);
+  color: #FFFFFF;
   font-size: 14px;
   letter-spacing: 0.12em;
   margin: 0 0 12px;
@@ -236,7 +238,7 @@
 }
 
 .pd-header-kicker {
-  color: var(--accentColor) !important;
+  color: #FFFFFF !important;
   font-size: 13px !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase;
@@ -271,7 +273,7 @@
 
 .pd-role-meta span {
   display: block;
-  color: var(--accentColor);
+  color: #FFFFFF;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -324,7 +326,7 @@
 }
 
 .pd-toc button span {
-  color: var(--accentColor);
+  color: #FFFFFF;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -442,7 +444,7 @@
 
 .pd-callout b {
   display: block;
-  color: var(--accentColor);
+  color: #FFFFFF;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -476,7 +478,7 @@
 }
 
 .pd-kicker {
-  color: var(--accentColor);
+  color: #FFFFFF;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -543,7 +545,7 @@
 }
 
 .pd-scqa h4 {
-  color: var(--accentColor);
+  color: #FFFFFF;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -920,7 +922,7 @@
 
 .pd-flow-index {
   display: block;
-  color: var(--accentColor);
+  color: #FFFFFF;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1101,7 +1103,7 @@
 }
 
 .pd-lesson > b {
-  color: var(--accentColor);
+  color: #FFFFFF;
 }
 
 /* ---------------- Charts ---------------- */
@@ -1772,7 +1774,7 @@
 }
 
 .pd-funnel-stage {
-  color: var(--accentColor);
+  color: #FFFFFF;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;

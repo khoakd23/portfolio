@@ -8,11 +8,8 @@ export function initialFX() {
     lenis.start();
   }
   document.getElementsByTagName("main")[0].classList.add("main-active");
-  gsap.to("body", {
-    backgroundColor: "#0b080c",
-    duration: 0.5,
-    delay: 1,
-  });
+  // Body stays transparent so the fixed site background image shows through.
+  document.body.style.backgroundColor = "transparent";
 
   const selectors = [".landing-info h3", ".landing-intro .landing-greeting", ".landing-intro h1"];
   const elements = selectors.flatMap(selector => Array.from(document.querySelectorAll(selector)));

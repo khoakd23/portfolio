@@ -22,10 +22,17 @@
 
 .what-box h2 {
   font-size: calc(4vw + 25px);
-  line-height: calc(4vw + 20px);
-  font-weight: 600;
+  line-height: 1.08;
+  font-weight: 700;
   margin-right: 10%;
   margin-bottom: 100px;
+  overflow-wrap: normal;
+}
+
+.what-title-line {
+ display: block;
+ white-space: nowrap;
+ line-height: inherit;
 }
 
 .hat-h2 {
@@ -77,13 +84,13 @@
 
 .what-content p {
   font-size: 14px;
-  line-height: 18px;
-  font-weight: 200;
+  line-height: 1.45;
+  font-weight: 300;
   letter-spacing: 0.7px;
 }
 
 .what-content h4 {
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 1px;
   margin: 4px 0 0;
   font-size: 14px;
@@ -235,12 +242,13 @@
 }
 
 .what-content-in {
-  height: 100%;
-  overflow: hidden;
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
 }
 
 .what-content-in h5 {
-  font-weight: 300;
+  font-weight: 400;
   opacity: 0.5;
   font-size: 12px;
   letter-spacing: 1px;
@@ -282,7 +290,7 @@
 
 .what-tags {
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 500;
   padding: 2px 7px;
   background-color: rgba(255, 255, 255, 0.15);
   border: 1px solid #ffffff50;
@@ -401,7 +409,7 @@
   .what-box h2 {
     margin: 50px 0;
     font-size: 55px;
-    line-height: 53px;
+    line-height: 1.08;
   }
 
   .what-box:first-child {
@@ -432,7 +440,8 @@
   }
 
   .what-content p {
-    font-size: 11px;
+    font-size: 12px;
+    line-height: 1.4;
   }
 
   .what-noTouch:hover,
@@ -463,11 +472,27 @@
     max-width: calc(100% - 25px);
     margin: 0;
   }
+
+  .what-box h2 {
+    margin: 36px 0 42px;
+    font-size: 46px;
+    line-height: 1.08;
+  }
+
+  .what-box-in,
+  .what-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .what-content-in {
+    width: 100%;
+  }
 }
 
 @media only screen and (min-width: 1950px) {
   .what-box h2 {
     font-size: 7rem;
-    line-height: 6.8rem;
+    line-height: 1.08;
   }
 }

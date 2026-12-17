@@ -1,35 +1,53 @@
 .work-section h2 {
   margin-top: 100px;
   font-size: 70px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .work-section h2>span {
   color: var(--accentColor);
 }
 
+.work-scroll-note {
+  margin: -10px 0 18px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 14px;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
 .work-section {
   transition: 0s;
-  height: 100vh;
+  height: auto;
+  min-height: 100vh;
   box-sizing: border-box;
-  will-change: transform;
 }
 
 .work-container {
   margin: auto;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: auto;
   align-content: stretch;
 }
 
 .work-flex {
   width: 100%;
   display: flex;
-  height: 100%;
+  height: min(650px, calc(100vh - 180px));
+  min-height: 520px;
   margin-left: -80px;
   padding-right: 120px;
   position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.work-flex::-webkit-scrollbar {
+  display: none;
 }
 
 .work-box {
@@ -51,13 +69,12 @@
 .work-flex::before,
 .work-flex::after {
   content: "";
-  width: calc(50000vw);
+  width: 100%;
   height: 1px;
   background-color: #363636;
   position: absolute;
-  left: 50%;
+  left: 0;
   top: 0;
-  transform: translateX(-50%);
 }
 
 .work-flex::after {
@@ -79,17 +96,17 @@
   font-size: 50px;
   line-height: 50px;
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .work-info h4 {
   font-size: 26px;
-  font-weight: 500;
+  font-weight: 600;
   margin: 0;
 }
 
 .work-info p {
-  font-weight: 200;
+  font-weight: 300;
   color: #adacac;
   margin: 0;
   margin-top: 3px;
@@ -267,7 +284,7 @@
 
 .see-all-works h3 {
   font-size: 32px;
-  font-weight: 500;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -281,7 +298,7 @@
   display: inline-block;
   padding: 15px 35px;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   color: #000;
   background: var(--accentColor);
   border-radius: 30px;

@@ -79,7 +79,7 @@ export function setCharTimeline(
   if (screenLight) {
     screenLight.material.transparent = true;
     screenLight.material.opacity = 0;
-    screenLight.material.emissive.set("#C8BFFF");
+    screenLight.material.emissive.set("#D83995");
     const flickerTimeline = gsap.timeline({ repeat: -1, repeatRefresh: true }).to(screenLight.material, {
       emissiveIntensity: () => intensity * 8,
       duration: () => Math.random() * 0.6,
