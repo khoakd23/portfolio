@@ -19,7 +19,7 @@ export const config = {
     },
     about: {
         title: "Về bản thân",
-        description: "Tôi là Kiều Đăng Khoa, có 3 năm kinh nghiệm Marketing B2C, trong đó 2 năm đồng thời phụ trách các dự án B2B. Tôi có kinh nghiệm chuyên sâu trong ba lĩnh vực chính gồm Giáo dục và Công nghệ giáo dục (EdTech), Công nghệ và Giải pháp phần mềm doanh nghiệp (B2B SaaS/ERP), F&B với trọng tâm là trà Việt cao cấp và phát triển thương hiệu chuỗi nhà hàng, đồ uống.\n\nChuyên môn của tôi tập trung vào Branding và Growth Marketing, với thế mạnh trong nghiên cứu thị trường, hoạch định chiến lược thương hiệu, truyền thông tích hợp và tối ưu hiệu quả thương mại. Trải nghiệm đồng sáng lập và điều hành agency từ sớm đã hình thành trong tôi khả năng quản trị tổng thể và sự linh hoạt trong việc giải quyết các bài toán kinh doanh đa ngành."
+        description: "Tôi là Brand & Growth Marketer với 3 năm kinh nghiệm B2C và 2 năm B2B song song trong lĩnh vực F&B (trà shan tuyết Việt phân khúc cao cấp và chuỗi dịch vụ ăn uống), Giáo dục & EdTech và Công nghệ phần mềm doanh nghiệp (SaaS/ERP).\n\nTrải nghiệm đồng sáng lập và điều hành một Marketing Agency đã định hình tư duy kinh doanh của tôi. Với cách tiếp cận Outside-In Thinking, tôi có thói quen chất vấn những giả định sẵn có, khám phá động cơ và rào cản trong hành vi khách hàng để nhận diện những cơ hội tăng trưởng còn bỏ ngỏ cho sản phẩm và thương hiệu.\n\nTôi có thế mạnh về tư duy hệ thống và cải tiến liên tục, chủ động thử nghiệm, thiết kế và chuẩn hóa quy trình ứng dụng AI nhằm tối ưu nguồn lực và nâng cao năng lực thực thi của đội ngũ."
     },
     experiences: [
         {

@@ -342,19 +342,41 @@ body {
 }
 
 @media only screen and (max-width: 900px) {
-  /* Let the cards grow with their text instead of clipping it */
-  .what-box-in {
-    height: auto;
-    min-height: 450px;
-  }
-
   .what-box:last-child {
     height: auto;
-    min-height: 500px;
   }
+}
 
-  /* Keep text clear of the expand arrow in the card corner */
-  .what-content-in p {
-    padding-right: 34px;
+/* "Tôi mang lại" cards: each card is as tall as its own text, and hover/tap
+   no longer squeezes the other card, so text never overlaps or gets cut off. */
+.whatIDO .what-box-in {
+  height: auto;
+}
+
+/* Keep text clear of the expand arrow in the card corner */
+.whatIDO .what-content-in p {
+  padding-right: 34px;
+  box-sizing: border-box;
+}
+
+.whatIDO .what-box-in .what-content,
+.whatIDO .what-box-in .what-noTouch:hover,
+.whatIDO .what-box-in .what-content-active,
+.whatIDO .what-box-in .what-noTouch:hover ~ .what-content,
+.whatIDO .what-box-in:hover .what-noTouch:not(:hover),
+.whatIDO .what-box-in .what-content.what-sibling {
+  height: auto;
+  min-height: 0;
+  padding: 40px 50px;
+}
+
+@media only screen and (max-width: 1400px) {
+  .whatIDO .what-box-in .what-content,
+  .whatIDO .what-box-in .what-noTouch:hover,
+  .whatIDO .what-box-in .what-content-active,
+  .whatIDO .what-box-in .what-noTouch:hover ~ .what-content,
+  .whatIDO .what-box-in:hover .what-noTouch:not(:hover),
+  .whatIDO .what-box-in .what-content.what-sibling {
+    padding: 30px;
   }
 }
